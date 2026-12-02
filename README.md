@@ -51,3 +51,7 @@ Then use `./unixnu kernel`, `./unixnu firmware`, `./unixnu payload`, and
 `./unixnu bootimg`. Argument changes require rebuilding the payload and boot
 image. See [boot arguments](https://unixnu.com/xnu/boot-arguments#apply-arguments)
 and [green-bar diagnosis](https://unixnu.com/guide/debugging#green-bar).
+
+## Local DDR12 fork branch
+
+See [the source snapshot and validation boundary](LOCAL-DDR12.md).

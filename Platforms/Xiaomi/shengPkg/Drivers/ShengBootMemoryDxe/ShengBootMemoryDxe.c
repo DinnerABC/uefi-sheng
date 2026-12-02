@@ -290,6 +290,13 @@ ShengBootMemoryDxeEntry (
 
   DEBUG ((DEBUG_ERROR, "SHENGMEM: device tree at 0x%lx, %u bytes\n", Dtb, (UINT32)FdtTotalSize ((VOID *)(UINTN)Dtb)));
 
+  INT32 Memory = FdtPathOffset ((VOID *)(UINTN)Dtb, "/memory"), Length;
+  CONST VOID *Capacity = Memory < 0 ? NULL : FdtGetProp ((VOID *)(UINTN)Dtb, Memory, "ddr_size", &Length);
+  if (Capacity != NULL && Length == 4 && Fdt32ToCpu (ReadUnaligned32 (Capacity)) == 12) {
+    DEBUG ((DEBUG_ERROR, "SHENGMEM: DDR12 keeps the SEC-corrected existing ranges; no additions\n"));
+    return EFI_SUCCESS;
+  }
+
   AddMemory ((VOID *)(UINTN)Dtb);
   return EFI_SUCCESS;
 }
